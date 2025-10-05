@@ -1,0 +1,46 @@
+[gd_scene load_steps=6 format=4 uid="uid://bv2bsxwtcgdxv"]
+
+[ext_resource type="PackedScene" uid="uid://cbpdbqxy40cg3" path="res://player.tscn" id="1_21bcp"]
+[ext_resource type="TileSet" uid="uid://batq23i8py240" path="res://TEST.tres" id="2_8rhti"]
+[ext_resource type="PackedScene" uid="uid://dvpdhgm7gu37l" path="res://exit.tscn" id="5_21bcp"]
+[ext_resource type="Texture2D" uid="uid://dgvngg35pif28" path="res://pixil-frame-0 (55).png" id="9_cho24"]
+[ext_resource type="PackedScene" uid="uid://dr6il4i0jijn0" path="res://spike_area.tscn" id="10_im64q"]
+
+[node name="base" type="Node2D"]
+
+[node name="player" parent="." instance=ExtResource("1_21bcp")]
+position = Vector2(-154.00002, 271.00003)
+
+[node name="TileMapLayer" type="TileMapLayer" parent="."]
+tile_map_data = PackedByteArray("AAD4/w4AAAAAAAoAAAD4/w8AAAAAAAoAAAD5/w4AAAAAAAoAAAD5/w8AAAAAAAoAAAD4/w0AAAAAAAoAAAD5/w0AAAAAAAoAAAD6/w8AAAAAAAoAAAD7/w8AAAAAAAoAAAD8/w8AAAAAAAoAAAD9/w8AAAAAAAoAAAD+/w8AAAAAAAoAAAD//w8AAAAAAAoAAAAAAA8AAAAAAAoAAAABAA8AAAAAAAoAAAACAA8AAAAAAAoAAAADAA8AAAAAAAoAAAAEAA8AAAAAAAoAAAAFAA8AAAAAAAoAAAAGAA8AAAAAAAoAAAAHAA8AAAAAAAoAAAAIAA8AAAAAAAoAAAAJAA8AAAAAAAoAAAAKAA8AAAAAAAoAAAALAA8AAAAAAAoAAAAMAA8AAAAAAAoAAAAMAA4AAAAAAAoAAAAMAA0AAAAAAAoAAAAMAAwAAAAAAAoAAAAMAAsAAAAAAAoAAAAMAAoAAAAAAAoAAAAMAAkAAAAAAAoAAAALAAkAAAAAAAoAAAAKAAkAAAAAAAoAAAAJAAkAAAAAAAoAAAD4/wwAAAAAAAoAAAD4/wsAAAAAAAoAAAD4/woAAAAAAAoAAAD4/wkAAAAAAAoAAAD4/wgAAAAAAAoAAAD4/wcAAAAAAAoAAAD4/wYAAAAAAAoAAAD4/wUAAAAAAAoAAAD4/wQAAAAAAAoAAAD4/wMAAAAAAAoAAAD4/wIAAAAAAAoAAAD5/wIAAAAAAAoAAAD6/wIAAAAAAAoAAAD7/wIAAAAAAAoAAAD8/wIAAAAAAAoAAAD9/wIAAAAAAAoAAAD+/wIAAAAAAAoAAAD//wIAAAAAAAoAAAAAAAIAAAAAAAoAAAABAAIAAAAAAAoAAAACAAIAAAAAAAoAAAADAAIAAAAAAAoAAAAEAAIAAAAAAAoAAAAFAAIAAAAAAAoAAAAGAAIAAAAAAAoAAAAHAAIAAAAAAAoAAAAIAAIAAAAAAAoAAAAJAAIAAAAAAAoAAAAKAAIAAAAAAAoAAAALAAIAAAAAAAoAAAAMAAIAAAAAAAoAAAAMAAMAAAAAAAoAAAAMAAQAAAAAAAoAAAAMAAUAAAAAAAoAAAALAAUAAAAAAAoAAAALAAYAAAAAAAoAAAALAAcAAAAAAAoAAAAMAAcAAAAAAAoAAAAMAAgAAAAAAAoAAAAMAAYAAAAAAAoAAAALAAgAAAAAAAoAAAALAAQAAAAAAAoAAAALAAMAAAAAAAoAAAA=")
+tile_set = ExtResource("2_8rhti")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(124, 300)
+zoom = Vector2(1.7, 1.7)
+limit_enabled = false
+limit_left = 0
+limit_top = 0
+limit_bottom = 0
+position_smoothing_enabled = true
+position_smoothing_speed = 20.0
+drag_left_margin = 0.09
+drag_top_margin = 0.19
+drag_right_margin = 0.09
+editor_draw_limits = true
+editor_draw_drag_margin = true
+
+[node name="Node2D" parent="." instance=ExtResource("5_21bcp")]
+position = Vector2(334, 260)
+LEVEL = "res://level_01.tscn"
+DOORID = 1
+
+[node name="SpikeArea" parent="." instance=ExtResource("10_im64q")]
+position = Vector2(-84, 608)
+
+[node name="PixilFrame0(55)" type="Sprite2D" parent="."]
+z_index = -6
+position = Vector2(102.5, 317.5)
+scale = Vector2(1.8375, 1.5033333)
+texture = ExtResource("9_cho24")
+metadata/_edit_lock_ = true

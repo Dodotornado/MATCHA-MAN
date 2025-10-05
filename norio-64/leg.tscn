@@ -1,0 +1,18 @@
+[gd_scene load_steps=3 format=3 uid="uid://bjkfdq3c62ayn"]
+
+[ext_resource type="Texture2D" uid="uid://bcyes8vy0me44" path="res://1000014176.png" id="1_onwxs"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_seybb"]
+size = Vector2(35, 12)
+
+[node name="Node2D" type="StaticBody2D"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0.5, 0)
+shape = SubResource("RectangleShape2D_seybb")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(24, -13)
+rotation = 1.5707964
+scale = Vector2(0.803511, 1)
+texture = ExtResource("1_onwxs")

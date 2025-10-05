@@ -1,0 +1,134 @@
+[gd_scene load_steps=15 format=3 uid="uid://cbpdbqxy40cg3"]
+
+[ext_resource type="Script" uid="uid://qt8atf3rek0k" path="res://player_basemovement.gd" id="1_dw050"]
+[ext_resource type="Texture2D" uid="uid://clt4y50gmavfn" path="res://1000014196 (1).png" id="2_b26j0"]
+[ext_resource type="Texture2D" uid="uid://fsjwqo57e7fk" path="res://1000014183.png" id="3_n7ghd"]
+[ext_resource type="Texture2D" uid="uid://boae62kyhbmil" path="res://1000014186 (1).png" id="4_nvl01"]
+[ext_resource type="Texture2D" uid="uid://bxntdggp0e3ij" path="res://1000014185.png" id="5_ivps1"]
+[ext_resource type="Script" uid="uid://cgdcdnjnso0lr" path="res://sacrifice_script.gd" id="6_urp6f"]
+[ext_resource type="Script" uid="uid://4to5h0u6bnfg" path="res://player_area.gd" id="7_bwjto"]
+[ext_resource type="Script" uid="uid://c0prjhqn7dyjx" path="res://particle_manager.gd" id="8_606se"]
+[ext_resource type="AudioStream" uid="uid://ctxoi1mrjnn12" path="res://Boom7.wav" id="9_nvl01"]
+[ext_resource type="AudioStream" uid="uid://d4dve2prja66t" path="res://Jump20.wav" id="10_ivps1"]
+[ext_resource type="AudioStream" uid="uid://0rfkfdmqttmv" path="res://Random10.wav" id="11_urp6f"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_50rgw"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_b26j0")
+}],
+"loop": true,
+"name": &"BITCH",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_n7ghd")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_nvl01")
+}],
+"loop": true,
+"name": &"last",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_ivps1")
+}],
+"loop": true,
+"name": &"second",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4a7sh"]
+size = Vector2(12.923088, 11.6923065)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_21bcp"]
+size = Vector2(8.615383, 8.6154)
+
+[node name="player" type="CharacterBody2D" groups=["player"]]
+scale = Vector2(2.725, 2.725)
+script = ExtResource("1_dw050")
+SPEED = 300
+JUMP_VELOCITY = -500.0
+SPEED_ACCEL = 20
+FALLSPEED = 50
+MAX_FALL_VELOCITY = 1300
+
+[node name="Sprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(-2.5, 9.665)
+scale = Vector2(0.313, 0.298)
+sprite_frames = SubResource("SpriteFrames_50rgw")
+animation = &"BITCH"
+autoplay = "default"
+metadata/_edit_lock_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0.3077011, -2.1538544)
+shape = SubResource("RectangleShape2D_4a7sh")
+metadata/_edit_lock_ = true
+
+[node name="Ceiling_Check" type="RayCast2D" parent="."]
+position = Vector2(0, 9)
+target_position = Vector2(0, -10)
+metadata/_edit_lock_ = true
+
+[node name="Ledge_Push_Checks" type="Node2D" parent="."]
+metadata/_edit_lock_ = true
+
+[node name="Outer_L" type="RayCast2D" parent="Ledge_Push_Checks"]
+position = Vector2(-5, -7)
+target_position = Vector2(0, -10)
+
+[node name="Outer_R" type="RayCast2D" parent="Ledge_Push_Checks"]
+position = Vector2(7, -7)
+target_position = Vector2(0, -10)
+
+[node name="FlutterJumpTimer" type="Timer" parent="."]
+wait_time = 0.2
+one_shot = true
+
+[node name="Sacrifice_Script" type="Node2D" parent="."]
+script = ExtResource("6_urp6f")
+metadata/_edit_lock_ = true
+
+[node name="Death" type="AudioStreamPlayer2D" parent="Sacrifice_Script"]
+position = Vector2(0.3669725, 3.3027525)
+stream = ExtResource("9_nvl01")
+volume_db = -10.0
+
+[node name="PlaceCoolDown" type="Timer" parent="Sacrifice_Script"]
+wait_time = 0.1
+one_shot = true
+
+[node name="Area2D" type="Area2D" parent="." groups=["player"]]
+script = ExtResource("7_bwjto")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(7.6293945e-06, -1.8461761)
+shape = SubResource("RectangleShape2D_21bcp")
+
+[node name="DeathCoolDown" type="Timer" parent="."]
+wait_time = 0.5
+one_shot = true
+
+[node name="ParticleManager" type="Node2D" parent="."]
+script = ExtResource("8_606se")
+
+[node name="Jump" type="AudioStreamPlayer2D" parent="."]
+position = Vector2(-0.3669725, 3.3027525)
+stream = ExtResource("10_ivps1")
+
+[node name="Walk" type="AudioStreamPlayer2D" parent="."]
+position = Vector2(0.733945, 2.2018352)
+stream = ExtResource("11_urp6f")
+
+[connection signal="area_entered" from="Area2D" to="Area2D" method="_on_area_entered"]
+[connection signal="timeout" from="DeathCoolDown" to="Area2D" method="_on_death_cool_down_timeout"]

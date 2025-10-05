@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3 uid="uid://dr6il4i0jijn0"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_42dj3"]
+
+[node name="SpikeArea" type="Area2D" groups=["SPIKE"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_42dj3")
+debug_color = Color(0.9869277, 0, 0.3233578, 0.41960785)
+metadata/_edit_lock_ = true

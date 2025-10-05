@@ -1,0 +1,18 @@
+[gd_scene load_steps=4 format=3 uid="uid://cu0ltohm8ch6f"]
+
+[ext_resource type="Script" uid="uid://coluyjwa741bt" path="res://matcha_refill.gd" id="1_k83g0"]
+[ext_resource type="Texture2D" uid="uid://cipbqi4housl5" path="res://Slimeball_JE2_BE2.png" id="1_s1kil"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_k83g0"]
+
+[node name="MatchaRefill" type="Area2D" groups=["refill"]]
+script = ExtResource("1_k83g0")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+scale = Vector2(2.495, 2.495)
+shape = SubResource("RectangleShape2D_k83g0")
+
+[node name="SlimeballJe2Be2" type="Sprite2D" parent="."]
+position = Vector2(-1, -1)
+scale = Vector2(0.32, 0.32)
+texture = ExtResource("1_s1kil")

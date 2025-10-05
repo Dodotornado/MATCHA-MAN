@@ -1,0 +1,17 @@
+[gd_scene load_steps=4 format=3 uid="uid://dvpdhgm7gu37l"]
+
+[ext_resource type="Script" uid="uid://brnaxtkj35dck" path="res://exit.gd" id="1_6sfst"]
+[ext_resource type="Texture2D" uid="uid://vmate7o46m4" path="res://1000_F_798667522_VWOZWYr8pRONUjmgLb1pxBlVzdr8YgxR.jpg" id="2_24kvk"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_24kvk"]
+
+[node name="Node2D" type="Area2D" groups=["exit"]]
+script = ExtResource("1_6sfst")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_24kvk")
+
+[node name="1000F798667522VwozwYr8pRonUjmgLb1PxBlVzdr8YgxR" type="Sprite2D" parent="."]
+position = Vector2(0, 9.536743e-07)
+scale = Vector2(0.037, 0.033)
+texture = ExtResource("2_24kvk")
